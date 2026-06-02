@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lastro de Confianca</title>
+  <style>
+    :root {
+      --gold: #F7931A;
+      --gold-light: #FFF3E0;
+      --gold-dark: #E68A00;
+      --dark: #1A1A2E;
+      --dark-card: #16213E;
+      --dark-surface: #0F3460;
+      --text: #E8E8E8;
+      --text-muted: #9BA4B4;
+      --green: #00C897;
+      --red: #FF6B6B;
+      --bronze: #CD7F32;
+      --silver: #C0C0C0;
+      --gold-seal: #FFD700;
+      --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font);
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      background: rgba(26, 26, 46, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(247, 147, 26, 0.2);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark);
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-card) 50%, var(--dark) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 50% 50%, rgba(247, 147, 26, 0.05) 0%, transparent 50%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      position: relative;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 3rem;
+      position: relative;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat .number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .hero-stat .label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* COMO FUNCIONA */
+    .section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .step {
+      background: var(--dark-card);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .step:hover {
+      transform: translateY(-4px);
+      border-color: rgba(247, 147, 26, 0.3);
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--dark);
+    }
+
+    .step h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .step p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* DIRETORIO */
+    .directory-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .search-bar input {
+      background: var(--dark-card);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      color: var(--text);
+      font-size: 0.9rem;
+      width: 280px;
+    }
+
+    .search-bar input::placeholder { color: var(--text-muted); }
+
+    .filter-pills {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .pill.active, .pill:hover {
+      background: var(--gold);
+      color: var(--dark);
+      border-color: var(--gold);
+    }
+
+    /* CARDS */
+    .operators-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .operator-card {
+      background: var(--dark-card);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .operator-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(247, 147, 26, 0.4);
+      box-shadow: 0 8px 32px rgba(247, 147, 26, 0.1);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .operator-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .operator-since {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .seal {
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .seal-bronze {
+      background: rgba(205, 127, 50, 0.15);
+      color: var(--bronze);
+      border: 1px solid rgba(205, 127, 50, 0.3);
+    }
+
+    .seal-silver {
+      background: rgba(192, 192, 192, 0.15);
+      color: var(--silver);
+      border: 1px solid rgba(192, 192, 192, 0.3);
+    }
+
+    .seal-gold {
+      background: rgba(255, 215, 0, 0.15);
+      color: var(--gold-seal);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+    }
+
+    .card-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .metric {
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+    }
+
+    .metric-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .metric-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .metric-value.btc::before {
+      content: '\20BF ';
+      font-size: 0.85em;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .disputes {
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .disputes.clean { color: var(--green); }
+    .disputes.has-disputes { color: var(--red); }
+
+    .verify-link {
+      font-size: 0.8rem;
+      color: var(--gold);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .verify-link:hover { text-decoration: underline; }
+
+    .timelock-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 2px;
+      margin-top: 0.75rem;
+      overflow: hidden;
+    }
+
+    .timelock-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      border-radius: 2px;
+      transition: width 1s ease;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: var(--dark-card);
+      border: 1px solid rgba(247, 147, 26, 0.2);
+      border-radius: 20px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { color: var(--text); }
+
+    .profile-header {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .profile-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--dark);
+      flex-shrink: 0;
+    }
+
+    .profile-info h2 {
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-info .member-since {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .profile-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-metric {
+      background: rgba(255,255,255,0.03);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .profile-metric .value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .profile-metric .label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .onchain-proof {
+      background: rgba(0, 200, 151, 0.05);
+      border: 1px solid rgba(0, 200, 151, 0.2);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .onchain-proof h4 {
+      color: var(--green);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .onchain-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      font-size: 0.9rem;
+    }
+
+    .onchain-row .key { color: var(--text-muted); }
+
+    .onchain-address {
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.03);
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      margin-top: 0.5rem;
+      word-break: break-all;
+    }
+
+    .disclaimer-box {
+      background: rgba(247, 147, 26, 0.05);
+      border: 1px solid rgba(247, 147, 26, 0.15);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .disclaimer-box strong {
+      color: var(--gold);
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .contact-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .contact-btn.primary {
+      background: var(--gold);
+      color: var(--dark);
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    .contact-btn.primary:hover {
+      background: var(--gold-dark);
+    }
+
+    /* TIERS */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tier-card {
+      background: var(--dark-card);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .tier-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .tier-card.bronze { border-color: rgba(205, 127, 50, 0.3); }
+    .tier-card.silver { border-color: rgba(192, 192, 192, 0.3); }
+    .tier-card.gold { border-color: rgba(255, 215, 0, 0.3); }
+
+    .tier-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.5rem;
+    }
+
+    .tier-card.bronze .tier-icon { background: rgba(205, 127, 50, 0.15); color: var(--bronze); }
+    .tier-card.silver .tier-icon { background: rgba(192, 192, 192, 0.15); color: var(--silver); }
+    .tier-card.gold .tier-icon { background: rgba(255, 215, 0, 0.15); color: var(--gold-seal); }
+
+    .tier-card h3 { margin-bottom: 0.5rem; font-size: 1.3rem; }
+
+    .tier-card .tier-btc {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 1rem 0;
+    }
+
+    .tier-card.bronze .tier-btc { color: var(--bronze); }
+    .tier-card.silver .tier-btc { color: var(--silver); }
+    .tier-card.gold .tier-btc { color: var(--gold-seal); }
+
+    .tier-features {
+      list-style: none;
+      text-align: left;
+      margin-top: 1rem;
+    }
+
+    .tier-features li {
+      padding: 0.4rem 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tier-features li::before {
+      content: '\2713';
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* CTA */
+    .cta-section {
+      text-align: center;
+      padding: 5rem 2rem;
+      background: linear-gradient(135deg, rgba(247, 147, 26, 0.05), transparent);
+      border-top: 1px solid rgba(247, 147, 26, 0.1);
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--dark);
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(247, 147, 26, 0.3);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .hero-stats { flex-direction: column; gap: 1.5rem; }
+      .operators-grid { grid-template-columns: 1fr; }
+      .profile-metrics { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .search-bar input { width: 180px; }
+      .profile-header { flex-direction: column; text-align: center; }
+      .contact-links { flex-wrap: wrap; justify-content: center; }
+    }
+
+    /* MVP BADGE */
+    .mvp-badge {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      z-index: 300;
+      box-shadow: 0 4px 12px rgba(247, 147, 26, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">LC</div>
+      Lastro de Confianca
+    </div>
+    <ul class="nav-links">
+      <li><a href="#como-funciona">Como Funciona</a></li>
+      <li><a href="#diretorio">Diretorio</a></li>
+      <li><a href="#tiers">Certificacoes</a></li>
+      <li><a href="#cta">Para Operadores</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Verifique antes de <span>confiar</span></h1>
+    <p>Infraestrutura aberta de confianca para operadores P2P de criptomoedas. Consulte o lastro, a reputacao e o historico de qualquer operador certificado.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="number">12</div>
+        <div class="label">Operadores Certificados</div>
+      </div>
+      <div class="hero-stat">
+        <div class="number">18.7 BTC</div>
+        <div class="label">Total em Lastro</div>
+      </div>
+      <div class="hero-stat">
+        <div class="number">0</div>
+        <div class="label">Disputas Abertas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section" id="como-funciona">
+    <h2 class="section-title">Como Funciona</h2>
+    <p class="section-subtitle">Tres passos para verificar a confiabilidade de um operador P2P</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Consulte o Operador</h3>
+        <p>Acesse o diretorio publico e busque o operador pelo nome ou indicacao que recebeu.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Verifique o Lastro</h3>
+        <p>Confira o lastro depositado em BTC, o selo de certificacao, o time-lock e o historico de disputas.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Confirme On-Chain</h3>
+        <p>Verifique diretamente na blockchain Bitcoin que os fundos estao travados no endereco informado.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Negocie com Confianca</h3>
+        <p>A transacao ocorre diretamente entre voce e o operador. O Lastro nao participa da operacao.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRETORIO -->
+  <section class="section" id="diretorio">
+    <h2 class="section-title">Diretorio de Operadores</h2>
+    <p class="section-subtitle">Operadores certificados com lastro verificavel on-chain</p>
+
+    <div class="directory-header">
+      <div class="search-bar">
+        <input type="text" placeholder="Buscar operador..." id="searchInput" oninput="filterOperators()">
+      </div>
+      <div class="filter-pills">
+        <button class="pill active" onclick="filterTier('todos', this)">Todos</button>
+        <button class="pill" onclick="filterTier('ouro', this)">Ouro</button>
+        <button class="pill" onclick="filterTier('prata', this)">Prata</button>
+        <button class="pill" onclick="filterTier('bronze', this)">Bronze</button>
+      </div>
+    </div>
+
+    <div class="operators-grid" id="operatorsGrid"></div>
+  </section>
+
+  <!-- TIERS -->
+  <section class="section" id="tiers">
+    <h2 class="section-title">Niveis de Certificacao</h2>
+    <p class="section-subtitle">Quanto maior o lastro, maior a demonstracao de comprometimento</p>
+
+    <div class="tiers-grid">
+      <div class="tier-card bronze">
+        <div class="tier-icon">III</div>
+        <h3>Bronze</h3>
+        <div class="tier-btc">0.5 BTC</div>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Lastro minimo</p>
+        <ul class="tier-features">
+          <li>Selo bronze no diretorio</li>
+          <li>Perfil publico verificavel</li>
+          <li>Prova de reserva on-chain</li>
+          <li>Time-lock de 1 ano</li>
+        </ul>
+      </div>
+      <div class="tier-card silver">
+        <div class="tier-icon">II</div>
+        <h3>Prata</h3>
+        <div class="tier-btc">1.0 BTC</div>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Lastro minimo</p>
+        <ul class="tier-features">
+          <li>Selo prata no diretorio</li>
+          <li>Destaque na listagem</li>
+          <li>Prova de reserva on-chain</li>
+          <li>Time-lock de 1 ano</li>
+        </ul>
+      </div>
+      <div class="tier-card gold">
+        <div class="tier-icon">I</div>
+        <h3>Ouro</h3>
+        <div class="tier-btc">3.0 BTC</div>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Lastro minimo</p>
+        <ul class="tier-features">
+          <li>Selo ouro no diretorio</li>
+          <li>Destaque premium</li>
+          <li>Prioridade em indicacoes</li>
+          <li>Time-lock de 1 ano</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="cta">
+    <h2>E voce, operador P2P?</h2>
+    <p>Demonstre seu comprometimento publicamente. Deixe de depender apenas de indicacoes informais e marketplaces centralizados.</p>
+    <button class="btn-cta" onclick="alert('Cadastro de operadores em breve! Acompanhe o projeto.')">Quero me Certificar</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Lastro de Confianca &mdash; Projeto em fase de concepcao. O lastro depositado e uma demonstracao de comprometimento do operador. Nao constitui garantia, seguro ou protecao contra perdas.</p>
+  </footer>
+
+  <!-- MVP BADGE -->
+  <div class="mvp-badge">MVP &mdash; Dados Mockados</div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modalContent" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="document.getElementById('modalOverlay').classList.remove('active')">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const operators = [
+      {
+        id: 1,
+        name: "BitTrust SP",
+        initials: "BT",
+        tier: "ouro",
+        btcLastro: 5.2,
+        timelockEnd: "2027-06-15",
+        memberSince: "2025-01-10",
+        disputes: 0,
+        resolvedDisputes: 0,
+        monthlyVolume: "R$ 850.000",
+        city: "Sao Paulo, SP",
+        telegram: "@bittrust_sp",
+        whatsapp: "+55 11 9xxxx-xxxx",
+        btcAddress: "bc1q3m5g7k9xn2v4d8f6w1t0y5r3e7u9i2o4p6a8s",
+        description: "Operador P2P desde 2021. Especialista em grandes volumes com atendimento personalizado.",
+        timelockPercent: 92
+      },
+      {
+        id: 2,
+        name: "CryptoFacil RJ",
+        initials: "CF",
+        tier: "prata",
+        btcLastro: 1.5,
+        timelockEnd: "2027-03-22",
+        memberSince: "2025-04-05",
+        disputes: 0,
+        resolvedDisputes: 0,
+        monthlyVolume: "R$ 320.000",
+        city: "Rio de Janeiro, RJ",
+        telegram: "@cryptofacil_rj",
+        whatsapp: "+55 21 9xxxx-xxxx",
+        btcAddress: "bc1q8h3j5k7m9n1b3v5x7z0c2e4g6i8l0o2q4s6u",
+        description: "Atendimento agil via Pix. Foco em transacoes de ate R$ 50.000.",
+        timelockPercent: 78
+      },
+      {
+        id: 3,
+        name: "SatoshiDesk",
+        initials: "SD",
+        tier: "ouro",
+        btcLastro: 3.8,
+        timelockEnd: "2027-08-01",
+        memberSince: "2024-11-20",
+        disputes: 0,
+        resolvedDisputes: 0,
+        monthlyVolume: "R$ 1.200.000",
+        city: "Curitiba, PR",
+        telegram: "@satoshi_desk",
+        whatsapp: "+55 41 9xxxx-xxxx",
+        btcAddress: "bc1qw2e3r4t5y6u7i8o9p0a1s2d3f4g5h6j7k8l9z",
+        description: "Maior volume do sul do Brasil. Opera desde 2020 com foco institucional e PJ.",
+        timelockPercent: 95
+      },
+      {
+        id: 4,
+        name: "P2P Nordeste",
+        initials: "PN",
+        tier: "bronze",
+        btcLastro: 0.7,
+        timelockEnd: "2027-01-10",
+        memberSince: "2025-08-15",
+        disputes: 0,
+        resolvedDisputes: 0,
+        monthlyVolume: "R$ 95.000",
+        city: "Recife, PE",
+        telegram: "@p2p_nordeste",
+        whatsapp: "+55 81 9xxxx-xxxx",
+        btcAddress: "bc1q1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9",
+        description: "Atendimento regional no Nordeste. Transacoes rapidas via Pix.",
+        timelockPercent: 55
+      },
+      {
+        id: 5,
+        name: "BTC Minas",
+        initials: "BM",
+        tier: "prata",
+        btcLastro: 2.1,
+        timelockEnd: "2027-05-18",
+        memberSince: "2025-02-28",
+        disputes: 1,
+        resolvedDisputes: 1,
+        monthlyVolume: "R$ 450.000",
+        city: "Belo Horizonte, MG",
+        telegram: "@btc_minas",
+        whatsapp: "+55 31 9xxxx-xxxx",
+        btcAddress: "bc1qz9y8x7w6v5u4t3s2r1q0p9o8n7m6l5k4j3i2h",
+        description: "Opera em Minas Gerais com atendimento presencial em BH. Uma disputa resolvida a favor do cliente.",
+        timelockPercent: 85
+      },
+      {
+        id: 6,
+        name: "Digital Sul OTC",
+        initials: "DS",
+        tier: "ouro",
+        btcLastro: 4.5,
+        timelockEnd: "2027-09-30",
+        memberSince: "2024-09-01",
+        disputes: 0,
+        resolvedDisputes: 0,
+        monthlyVolume: "R$ 2.100.000",
+        city: "Florianopolis, SC",
+        telegram: "@digital_sul_otc",
+        whatsapp: "+55 48 9xxxx-xxxx",
+        btcAddress: "bc1qh1g2f3e4d5c6b7a8z9y0x1w2v3u4t5s6r7q8p",
+        description: "Mesa OTC para operacoes acima de R$ 100.000. Atendimento exclusivo para alto volume.",
+        timelockPercent: 98
+      }
+    ];
+
+    let currentFilter = 'todos';
+
+    function tierLabel(tier) {
+      return { ouro: 'Ouro', prata: 'Prata', bronze: 'Bronze' }[tier];
+    }
+
+    function sealClass(tier) {
+      return { ouro: 'seal-gold', prata: 'seal-silver', bronze: 'seal-bronze' }[tier];
+    }
+
+    function daysSince(dateStr) {
+      const d = new Date(dateStr);
+      const now = new Date('2026-06-02');
+      const diff = Math.floor((now - d) / (1000 * 60 * 60 * 24));
+      if (diff > 365) return Math.floor(diff / 30) + ' meses';
+      return diff + ' dias';
+    }
+
+    function renderCard(op) {
+      return `
+        <div class="operator-card" data-tier="${op.tier}" data-name="${op.name.toLowerCase()}" onclick="openModal(${op.id})">
+          <div class="card-header">
+            <div>
+              <div class="operator-name">${op.name}</div>
+              <div class="operator-since">${op.city} &middot; Ha ${daysSince(op.memberSince)}</div>
+            </div>
+            <span class="seal ${sealClass(op.tier)}">${tierLabel(op.tier)}</span>
+          </div>
+          <div class="card-metrics">
+            <div class="metric">
+              <div class="metric-label">Lastro Depositado</div>
+              <div class="metric-value btc">${op.btcLastro.toFixed(1)}</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Time-Lock Ate</div>
+              <div class="metric-value">${new Date(op.timelockEnd).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' })}</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Vol. Mensal</div>
+              <div class="metric-value" style="font-size:0.9rem">${op.monthlyVolume}</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Disputas</div>
+              <div class="metric-value" style="color: ${op.disputes === 0 ? 'var(--green)' : 'var(--red)'}">${op.disputes}</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="disputes ${op.disputes === 0 ? 'clean' : 'has-disputes'}">
+              ${op.disputes === 0 ? '✓ Nenhuma disputa' : op.disputes + ' disputa(s) — ' + op.resolvedDisputes + ' resolvida(s)'}
+            </span>
+            <span class="verify-link">Verificar on-chain &rarr;</span>
+          </div>
+          <div class="timelock-bar">
+            <div class="timelock-fill" style="width: ${op.timelockPercent}%"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGrid(ops) {
+      document.getElementById('operatorsGrid').innerHTML = ops.map(renderCard).join('');
+    }
+
+    function filterTier(tier, el) {
+      currentFilter = tier;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      applyFilters();
+    }
+
+    function filterOperators() {
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      let filtered = operators;
+      if (currentFilter !== 'todos') {
+        filtered = filtered.filter(o => o.tier === currentFilter);
+      }
+      if (search) {
+        filtered = filtered.filter(o => o.name.toLowerCase().includes(search) || o.city.toLowerCase().includes(search));
+      }
+      renderGrid(filtered);
+    }
+
+    function openModal(id) {
+      const op = operators.find(o => o.id === id);
+      if (!op) return;
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="profile-header">
+          <div class="profile-avatar">${op.initials}</div>
+          <div class="profile-info">
+            <h2>${op.name} <span class="seal ${sealClass(op.tier)}">${tierLabel(op.tier)}</span></h2>
+            <div class="member-since">${op.city} &middot; Membro ha ${daysSince(op.memberSince)} &middot; Desde ${new Date(op.memberSince).toLocaleDateString('pt-BR')}</div>
+          </div>
+        </div>
+
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">${op.description}</p>
+
+        <div class="profile-metrics">
+          <div class="profile-metric">
+            <div class="value">${op.btcLastro.toFixed(1)}</div>
+            <div class="label">BTC em Lastro</div>
+          </div>
+          <div class="profile-metric">
+            <div class="value">${op.monthlyVolume}</div>
+            <div class="label">Vol. Mensal</div>
+          </div>
+          <div class="profile-metric">
+            <div class="value" style="color: ${op.disputes === 0 ? 'var(--green)' : 'var(--red)'}">${op.disputes}</div>
+            <div class="label">Disputas</div>
+          </div>
+        </div>
+
+        <div class="onchain-proof">
+          <h4>⛓ Prova de Reserva On-Chain</h4>
+          <div class="onchain-row">
+            <span class="key">Saldo verificado</span>
+            <span><strong>${op.btcLastro.toFixed(8)} BTC</strong></span>
+          </div>
+          <div class="onchain-row">
+            <span class="key">Time-lock ate</span>
+            <span><strong>${new Date(op.timelockEnd).toLocaleDateString('pt-BR')}</strong></span>
+          </div>
+          <div class="onchain-row">
+            <span class="key">Custodia</span>
+            <span><strong>Multisig 3-de-5</strong></span>
+          </div>
+          <div class="onchain-row">
+            <span class="key">Status</span>
+            <span style="color: var(--green)"><strong>✓ Ativo e verificado</strong></span>
+          </div>
+          <div class="onchain-address">${op.btcAddress}</div>
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>Aviso importante:</strong> O lastro depositado e uma demonstracao de comprometimento do operador com a atividade P2P. Nao constitui garantia, seguro ou protecao contra perdas. O Lastro de Confianca nao participa, intermedia ou garante transacoes entre clientes e operadores.
+        </div>
+
+        <div class="contact-links">
+          <a href="#" class="contact-btn primary" onclick="event.preventDefault(); alert('Demo: Abriria Telegram ${op.telegram}')">Telegram</a>
+          <a href="#" class="contact-btn" onclick="event.preventDefault(); alert('Demo: Abriria WhatsApp ${op.whatsapp}')">WhatsApp</a>
+          <a href="#" class="contact-btn" onclick="event.preventDefault(); alert('Demo: Abriria explorer para ${op.btcAddress}')">Ver na Blockchain</a>
+        </div>
+      `;
+
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    function closeModal(event) {
+      if (event.target === document.getElementById('modalOverlay')) {
+        document.getElementById('modalOverlay').classList.remove('active');
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.getElementById('modalOverlay').classList.remove('active');
+      }
+    });
+
+    renderGrid(operators);
+  </script>
+
+</body>
+</html>
